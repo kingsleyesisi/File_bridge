@@ -1277,39 +1277,33 @@ textarea {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .chat-interface {
+    .chat-main-new {
         flex-direction: column;
-        height: auto;
-        min-height: 500px;
     }
-    
-    .users-sidebar {
+
+    .users-panel {
+        order: -1; /* Move user panel to the top on mobile */
         width: 100%;
-        height: auto;
-        max-height: 150px;
         border-right: none;
         border-bottom: 1px solid var(--border);
+        height: auto;
+        max-height: 150px; /* Limit height */
     }
-    
-    .users-list {
+
+    .users-list-new {
         display: flex;
-        gap: 0.5rem;
-        overflow-x: auto;
-        padding: 0.75rem;
+        overflow-x: auto; /* Allow horizontal scrolling */
+        padding: 0.5rem;
+        scrollbar-width: thin;
     }
-    
+
     .user-item {
-        flex-shrink: 0;
-        margin-bottom: 0;
-        min-width: 120px;
+        flex-shrink: 0; /* Prevent items from shrinking */
+        width: 120px; /* Give items a fixed width */
     }
-    
-    .chat-messages {
-        height: 300px;
-    }
-    
-    .message-bubble {
-        max-width: 85%;
+
+    #users-toggle {
+        display: none; /* Hide desktop toggle on mobile */
     }
     
     .hero-section {
