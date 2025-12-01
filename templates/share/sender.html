@@ -34,10 +34,7 @@
                 </div>
             </div>
             <div class="header-right">
-                <button class="header-btn hamburger-menu" id="hamburger-menu" title="Toggle Users Panel">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <button class="header-btn desktop-only" id="users-toggle" title="Toggle Users Panel">
+                <button class="header-btn" id="users-toggle" title="Toggle Users Panel">
                     <i class="fas fa-users"></i>
                 </button>
                 <button class="header-btn" id="notifications-toggle" title="Toggle Notifications">
@@ -54,7 +51,14 @@
 
         <!-- Main Chat Area -->
         <div class="chat-main-new">
-            <div class="mobile-overlay" id="mobile-overlay"></div>
+            <!-- Users Panel -->
+            <div class="users-panel" id="users-panel">
+                <div class="users-panel-header">
+                    <h4><i class="fas fa-users"></i> Online Users</h4>
+                    <span class="users-count" id="users-count">1</span>
+                </div>
+                <div class="users-list-new" id="users-list"></div>
+            </div>
             <!-- Messages Area -->
             <div class="messages-area">
                 <div class="messages-container" id="chat-messages">
@@ -134,15 +138,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Users Sidebar -->
-            <div class="users-panel" id="users-panel">
-                <div class="users-panel-header">
-                    <h4><i class="fas fa-users"></i> Online Users</h4>
-                    <span class="users-count" id="users-count">1</span>
-                </div>
-                <div class="users-list-new" id="users-list"></div>
-            </div>
         </div>
     </div>
 
@@ -182,15 +177,8 @@
             let isTyping = false;
             
             // Toggle users panel
-            $("#users-toggle, #hamburger-menu").click(() => {
-                $("#users-panel").toggleClass("active");
-                $("#mobile-overlay").toggleClass("active");
-            });
-
-            // Also hide panel when overlay is clicked
-            $("#mobile-overlay").click(() => {
-                $("#users-panel").removeClass("active");
-                $("#mobile-overlay").removeClass("active");
+            $("#users-toggle").click(() => {
+                $(".users-panel").toggle();
             });
 
             // Connection handling
